@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #030712;
+    --bg-secondary: #0b0f19;
+    --text-primary: #cbd5e1;
+    --text-muted: #64748b;
+    --panel-bg: rgba(11, 15, 25, 0.45);
+    --panel-border: rgba(99, 102, 241, 0.09);
+    --card-bg: rgba(17, 24, 39, 0.55);
+    --card-border: rgba(255, 255, 255, 0.05);
+    --input-bg: rgba(3, 7, 18, 0.6);
+    --input-border: rgba(99, 102, 241, 0.15);
+    --title-color: #ffffff;
+    --brand-color: #6366f1;
+    --shadow-premium: 0 20px 40px -15px rgba(0, 0, 0, 0.8);
+    --glass-blur: 16px;
+  }
+
+  body.light-theme {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --text-primary: #334155;
+    --text-muted: #64748b;
+    --panel-bg: rgba(255, 255, 255, 0.75);
+    --panel-border: rgba(15, 23, 42, 0.08);
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --card-border: rgba(15, 23, 42, 0.06);
+    --input-bg: #ffffff;
+    --input-border: rgba(15, 23, 42, 0.12);
+    --title-color: #0f172a;
+    --brand-color: #4f46e5;
+    --shadow-premium: 0 15px 35px -15px rgba(99, 102, 241, 0.08);
+    --glass-blur: 12px;
+  }
+}
+
+body {
+  background: radial-gradient(125% 125% at 50% 0%, var(--bg-primary) 50%, var(--bg-secondary) 85%, #1e1b4b 100%) no-repeat;
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.light-theme {
+  background: radial-gradient(125% 125% at 50% 0%, var(--bg-primary) 60%, var(--bg-secondary) 100%) no-repeat;
+  background-attachment: fixed;
+  color: var(--text-primary);
+}
+
+/* Glassmorphism custom components */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--shadow-premium);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow: 0 15px 30px -10px rgba(99, 102, 241, 0.25);
+}
+
+body.light-theme .glass-card:hover {
+  border-color: rgba(79, 70, 229, 0.4);
+  box-shadow: 0 15px 30px -10px rgba(79, 70, 229, 0.15);
+}
+
+/* Custom Webkit Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.5);
+}
+
+/* Automatic global LIGHT THEME overrides */
+body.light-theme h1,
+body.light-theme h2,
+body.light-theme h3,
+body.light-theme h4,
+body.light-theme h5,
+body.light-theme .text-white,
+body.light-theme .text-slate-100,
+body.light-theme .text-slate-200 {
+  color: var(--title-color) !important;
+}
+
+body.light-theme p,
+body.light-theme span,
+body.light-theme label,
+body.light-theme .text-slate-300,
+body.light-theme .text-slate-350,
+body.light-theme .text-slate-400 {
+  color: var(--text-primary) !important;
+}
+
+body.light-theme .text-slate-500,
+body.light-theme .text-slate-600 {
+  color: var(--text-muted) !important;
+}
+
+body.light-theme select,
+body.light-theme input,
+body.light-theme textarea {
+  background-color: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--text-primary) !important;
+}
+
+body.light-theme select option {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+body.light-theme table {
+  background-color: var(--bg-secondary) !important;
+  border-color: var(--panel-border) !important;
+}
+
+body.light-theme thead {
+  background-color: rgba(79, 70, 229, 0.06) !important;
+  border-bottom: 2px solid rgba(79, 70, 229, 0.12) !important;
+}
+
+body.light-theme thead th,
+body.light-theme thead th span {
+  color: var(--title-color) !important;
+  font-weight: 700 !important;
+}
+
+body.light-theme tbody tr {
+  border-bottom: 1px solid var(--panel-border) !important;
+}
+
+body.light-theme tbody tr:hover {
+  background-color: rgba(79, 70, 229, 0.03) !important;
+}
+
+body.light-theme td {
+  color: var(--text-primary) !important;
+  border-color: var(--panel-border) !important;
+}
+
+body.light-theme .border-slate-800,
+body.light-theme .border-slate-850,
+body.light-theme .border-slate-900 {
+  border-color: var(--panel-border) !important;
+}
+
+body.light-theme .bg-slate-950\/30,
+body.light-theme .bg-slate-950\/20,
+body.light-theme .bg-slate-950\/50,
+body.light-theme .bg-slate-900\/20,
+body.light-theme .bg-slate-900\/60 {
+  background-color: var(--bg-secondary) !important;
+}
+
+body.light-theme .bg-slate-950\/25,
+body.light-theme .bg-slate-950\/15 {
+  background-color: rgba(0, 0, 0, 0.02) !important;
+}
+
+/* Sidebar Specific Light Theme Styling */
+body.light-theme aside {
+  background-color: var(--bg-secondary) !important;
+  border-right: 1px solid var(--panel-border) !important;
+}
+
+body.light-theme aside div {
+  border-color: var(--panel-border) !important;
+}
+
+body.light-theme aside span {
+  color: var(--title-color) !important;
+}
+
+body.light-theme aside .text-rose-450 {
+  color: #dc2626 !important; /* Premium Rose 600 */
+}
+
+body.light-theme aside button {
+  color: var(--text-primary) !important;
+}
+
+body.light-theme aside button:hover {
+  background-color: rgba(79, 70, 229, 0.05) !important;
+  color: var(--brand-color) !important;
+}
+
+body.light-theme aside button.bg-indigo-605\/15 {
+  background-color: rgba(79, 70, 229, 0.08) !important;
+  color: var(--brand-color) !important;
+  border-left-color: var(--brand-color) !important;
+}
+
+body.light-theme aside button.bg-indigo-605\/15 * {
+  color: var(--brand-color) !important;
+}
+
+/* Header Specific Light Theme Styling */
+body.light-theme header {
+  background-color: var(--bg-primary) !important;
+  border-bottom: 1px solid var(--panel-border) !important;
+}
+
+body.light-theme header span {
+  color: var(--title-color) !important;
+}
+
+body.light-theme header .bg-indigo-950\/40 {
+  background-color: rgba(79, 70, 229, 0.08) !important;
+  color: var(--brand-color) !important;
+  border-color: rgba(79, 70, 229, 0.18) !important;
+}
+
+body.light-theme header input {
+  background-color: var(--bg-secondary) !important;
+  border-color: var(--panel-border) !important;
+  color: var(--text-primary) !important;
+}
+
+body.light-theme header button {
+  background-color: var(--bg-secondary) !important;
+  border-color: var(--panel-border) !important;
+  color: var(--text-primary) !important;
+}
+
+body.light-theme header button:hover {
+  background-color: rgba(79, 70, 229, 0.05) !important;
+  border-color: var(--brand-color) !important;
+  color: var(--brand-color) !important;
+}
+
+/* Premium gradient animations */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-gradient {
+  background: linear-gradient(-45deg, #6366f1, #a855f7, #ec4899, #3b82f6);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Recharts Tooltips matching themes exactly */
+.recharts-default-tooltip {
+  background-color: rgba(15, 23, 42, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(8px) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5) !important;
+}
+
+body.light-theme .recharts-default-tooltip {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  color: #0f172a !important;
+  box-shadow: 0 10px 25px -5px rgba(148, 163, 184, 0.2) !important;
+}
